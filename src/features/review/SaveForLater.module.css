@@ -1,0 +1,35 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.link {
+  margin-block: calc(-1 * var(--space-4));
+  padding-block: var(--space-4);
+  font: var(--text-link-quiet);
+  letter-spacing: var(--tracking-link-quiet);
+  color: var(--color-text-eyebrow);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  color: var(--color-text-strong);
+}
+
+.status {
+  font: var(--text-status);
+  text-align: center;
+  color: var(--color-text-meta);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status[data-tone='error'] {
+  color: var(--color-danger);
+}

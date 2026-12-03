@@ -1,0 +1,93 @@
+/* Figma "Frame 1736": eyebrow + inner column (padding 20 / 29 / 31 / 20). */
+.panel {
+  container: review-panel / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-15);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-tinted);
+  scroll-margin-top: var(--space-16);
+}
+
+.eyebrow {
+  padding-inline: var(--space-15);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-eyebrow);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-20) 29px 31px var(--space-20);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+}
+
+/* Wide tablet (Frame 1736): line items on the left, totals and checkout on the right.
+   Narrower tablets keep one column so names and totals never get cramped. */
+@container review-panel (width >= 880px) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr);
+    align-items: start;
+    column-gap: clamp(var(--space-24), 5cqi, 52px);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.title {
+  font: var(--text-panel-title);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+  scroll-margin-top: var(--space-32);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: var(--border-thick) solid var(--color-focus-ring);
+}
+
+.intro {
+  font: var(--text-panel-body);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+@media (width < 1000px) {
+  .inner {
+    padding-inline: var(--space-20);
+  }
+}
+
+@media (width < 600px) {
+  .panel {
+    border-radius: 0;
+  }
+
+  .eyebrow {
+    font: var(--text-eyebrow-sm);
+  }
+}

@@ -1,0 +1,141 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.totalsRow {
+  display: grid;
+  grid-template-areas:
+    'badge financing'
+    'badge total';
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: var(--space-8);
+}
+
+.guarantee {
+  grid-area: badge;
+  align-self: center;
+  width: 78px;
+  height: 78px;
+}
+
+.guaranteeCopy {
+  display: none;
+  grid-area: copy;
+}
+
+.financing {
+  grid-area: financing;
+  place-self: end end;
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-tag);
+  background: var(--color-accent);
+  font: var(--text-financing);
+  letter-spacing: var(--tracking-financing);
+  color: var(--color-text-on-accent);
+  white-space: nowrap;
+}
+
+.totalLine {
+  grid-area: total;
+  place-self: start end;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tablet (Frame 1736): large badge with the guarantee promise, totals on their own row. */
+@media (600px <= width < 1000px) {
+  .totalsRow {
+    grid-template-areas:
+      'badge copy'
+      'financing total';
+    gap: var(--space-16) 25px;
+  }
+
+  .guarantee {
+    width: 131px;
+    height: 131px;
+  }
+
+  .guaranteeCopy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    align-self: center;
+    font: var(--text-panel-body);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-secondary);
+  }
+
+  .guaranteeTitle {
+    font: var(--text-card-title);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-primary);
+  }
+
+  .financing {
+    place-self: center start;
+    padding: var(--space-8);
+  }
+
+  .totalLine {
+    align-self: center;
+  }
+}
+
+.compareTotal {
+  font: var(--text-total-compare);
+  letter-spacing: var(--tracking-total-compare);
+  color: var(--color-text-muted);
+}
+
+.total {
+  font: var(--text-total);
+  letter-spacing: var(--tracking-total);
+  color: var(--color-text-accent);
+}
+
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-10);
+}
+
+.savings {
+  font: var(--text-savings);
+  letter-spacing: var(--tracking-savings);
+  text-align: center;
+  color: var(--color-text-success);
+}
+
+.checkoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  font: var(--text-button-primary);
+  color: var(--color-text-on-accent);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.checkoutButton:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.checkoutButton:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.checkoutButton:disabled {
+  background: var(--color-text-subtle);
+}

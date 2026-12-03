@@ -1,0 +1,63 @@
+/* Review line: [thumb 41] 12 [name] 12 [stepper 72] 16 [prices] — Figma "Frame 1419". */
+.line {
+  display: grid;
+  grid-template-columns: 41px minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-12);
+}
+
+.line > :last-child {
+  margin-inline-start: var(--space-4);
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  overflow: hidden;
+  border-radius: var(--radius-thumb);
+  background: var(--color-surface);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shippingIcon {
+  color: var(--color-text-success);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font: var(--text-line-name);
+  letter-spacing: var(--tracking-line);
+  color: var(--color-text-strong);
+  overflow-wrap: anywhere;
+}
+
+.variant {
+  font: var(--text-status);
+  color: var(--color-text-meta);
+}
+
+.planLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.planName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.planBadge {
+  flex-shrink: 0;
+}
