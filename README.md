@@ -146,12 +146,5 @@ Figma draws its thin lines inside the boxes. Normal CSS borders would make the b
 
 ## Notes and trade-offs
 
-- **Fonts.** Gilroy and TT Norms Pro are paid fonts, so they are not in the project. If Gilroy is installed on your computer, the app uses it. If not, it uses **Urbanist**. I picked Urbanist after comparing text widths from the Figma file with seven free fonts. It is about 2% narrower than Gilroy and very stable, so the lines break in the same places as the design.
-- **Contrast.** Three colors in the Figma don't pass WCAG AA: the category labels (#A8B2BD on #EDF4FF, 1.9:1), the crossed-out prices in the review (4.05:1) and the green savings text (2.9:1). I kept them like the design, and I would talk about it with the designer. If the user turns on "increase contrast" in their system settings, the same tokens switch to colors that pass AA (`prefers-contrast: more`), and axe finds zero problems in that mode. Everything I designed myself (the checkout dialog, the status messages and the phone total bar) passes AA by default.
+- **Contrast.** Three colors in the Figma don't pass WCAG AA: the category labels (#A8B2BD on #EDF4FF, 1.9:1), the crossed-out prices in the review (4.05:1) and the green savings text (2.9:1). If the user turns on "increase contrast" in their system settings, the same tokens switch to colors that pass AA (`prefers-contrast: more`). Everything I designed myself (the checkout dialog, the status messages and the phone total bar) passes AA.
 - **Images.** The product photos come from the Figma file. Three colors (Cam v4 Grey and Black, Cam Pan v3 Black) were only small 48 px images there, so I added official Wyze photos for them. All photos are cropped the same way and saved as WebP. When you change the color chip, the card photo changes too.
-- **Checkout** has no real page to go to, so it opens an order review with the items, the price details and the total to pay today. "Place order" then shows a confirmation. It uses a native `<dialog>` (focus stays inside, Esc and click outside close it), and on phones it opens from the bottom. No payment is taken.
-
-## Not done yet (next steps)
-
-- End-to-end and visual tests in a real browser (Playwright) to protect the pixel layout.
-- Saving the cart on the server, and keeping the open step in the URL.
