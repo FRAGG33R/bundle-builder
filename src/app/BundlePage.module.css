@@ -1,0 +1,74 @@
+/*
+ * Desktop (≥ 1000px): the Figma frame — 768px builder + 399px review, 29px apart (fluid below 1200px).
+ * Tablet (600–999px): Figma "Frame 1736". Phone (< 600px): the iPhone frame.
+ */
+.page {
+  padding: var(--layout-page-padding-top) var(--layout-page-padding-inline) var(--layout-page-padding-bottom);
+}
+
+.pageTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--layout-builder-width)) minmax(340px, var(--layout-review-width));
+  justify-content: center;
+  align-items: start;
+  gap: var(--layout-column-gap);
+}
+
+/* Tablet (Figma "Frame 1736") and phone: one column, review under the steps. */
+@media (width < 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+}
+
+/* Phone (Figma iPhone frame): visible page title, full-bleed sections. */
+@media (width < 600px) {
+  .page {
+    padding: 31px 0 0;
+  }
+
+  .pageTitle {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding: 0 var(--space-20) var(--space-20);
+    font: var(--text-page-title);
+    letter-spacing: var(--tracking-page-title);
+    text-align: center;
+    color: var(--color-text-primary);
+  }
+
+  .layout {
+    gap: var(--space-20);
+  }
+}
+
+.skipLink {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 10;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  font: var(--text-line-strong);
+  color: var(--color-text-on-accent);
+  translate: 0 -200%;
+}
+
+.skipLink:focus-visible {
+  translate: 0 0;
+}
