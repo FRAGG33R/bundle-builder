@@ -1,0 +1,206 @@
+/*
+ * Semantic tokens — what components consume. Named by role, not by look,
+ * so a re-theme only touches this file.
+ */
+:root {
+  /* ---------- Color: surfaces ---------- */
+  --color-bg-page: var(--gray-c-white);
+  --color-surface: var(--gray-c-white);
+  --color-surface-tinted: var(--blue-50);
+  --color-surface-control: var(--gray-c-200);
+  --color-surface-control-disabled: var(--neutral-150);
+
+  /* ---------- Color: text ---------- */
+  --color-text-strong: var(--gray-c-obsidian);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: color-mix(in srgb, var(--ink-900) 75%, transparent);
+  --color-text-eyebrow: var(--ink-700);
+  --color-text-muted: var(--gray-c-600);
+  --color-text-subtle: var(--gray-c-500);
+
+  /* AA-safe text for UI that isn't in the Figma (dialog, status messages): ≥ 6.4:1 on white and tinted surfaces. */
+  --color-text-meta: var(--gray-c-700);
+  --color-text-price: var(--ink-600);
+  --color-text-sale: var(--red-600);
+  --color-text-link: var(--link-blue);
+  --color-text-accent: var(--purple-600);
+  --color-text-success: var(--green-600);
+  --color-text-success-strong: color-mix(in srgb, var(--green-600) 70%, var(--gray-c-obsidian)); /* 5.1:1 */
+  --color-text-on-accent: var(--gray-c-white);
+
+  /* ---------- Color: icons ---------- */
+  --color-icon-step: var(--gray-c-600);
+  --color-icon-control: var(--gray-c-obsidian);
+  --color-icon-control-disabled: var(--gray-c-500);
+
+  /* ---------- Color: borders ---------- */
+  --color-border-rule: var(--ink-900);
+  --color-border-divider: var(--gray-c-400);
+  --color-border-control: var(--gray-c-300);
+  --color-border-control-disabled: var(--gray-c-400);
+  --color-border-chip: var(--neutral-300);
+  --color-border-chip-selected: var(--green-600);
+  --color-border-selected: color-mix(in srgb, var(--purple-600) 70%, transparent);
+
+  /* ---------- Color: accent & feedback ---------- */
+  --color-accent: var(--purple-600);
+  --color-accent-hover: color-mix(in srgb, var(--purple-600) 88%, var(--gray-c-obsidian));
+  --color-accent-soft: color-mix(in srgb, var(--purple-600) 8%, transparent);
+  --color-chip-selected-bg: color-mix(in srgb, var(--mint-400) 4%, transparent);
+  --color-danger: var(--red-600);
+  --color-focus-ring: var(--purple-600);
+  --color-skeleton: color-mix(in srgb, var(--gray-c-400) 45%, transparent);
+  --color-backdrop: color-mix(in srgb, var(--gray-c-obsidian) 40%, transparent);
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Gilroy', 'Urbanist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-button: 'TT Norms Pro', var(--font-sans);
+
+  /* Composite text styles: `font` + matching `letter-spacing` token. */
+  --text-page-title: 700 31.88px/1.1 var(--font-sans);
+  --tracking-page-title: -0.06px;
+  --text-eyebrow: 500 12px/1 var(--font-sans);
+  --text-eyebrow-sm: 500 10px/1 var(--font-sans);
+  --tracking-eyebrow: 1.6px;
+  --text-step-title: 600 22px/1 var(--font-sans);
+  --text-panel-title: 600 22px/1 var(--font-sans);
+  --tracking-wide: 0.6px;
+  --text-panel-body: 500 14px/1.3 var(--font-sans);
+  --text-card-title: 600 16px/1 var(--font-sans);
+  --text-card-body: 500 12px/1.3 var(--font-sans);
+  --text-chip: 500 10px/1 var(--font-sans);
+  --text-card-qty: 500 16px/20px var(--font-sans);
+  --text-card-price: 400 16px/1 var(--font-sans);
+  --text-count: 500 14px/16px var(--font-sans);
+  --text-badge: 600 12px/1 var(--font-sans);
+  --text-group-label: 400 12px/16px var(--font-sans);
+  --tracking-group-label: 0.03em;
+  --text-line: 500 14px/16px var(--font-sans);
+  --text-line-name: var(--text-line);
+  --text-line-strong: 600 14px/16px var(--font-sans);
+  --text-line-qty: 600 14px/16px var(--font-sans);
+  --tracking-line: 0.005em;
+  --text-plan-name: 700 16px/1 var(--font-sans);
+  --tracking-plan-name: -0.002em;
+  --text-financing: 500 12px/1 var(--font-sans);
+  --tracking-financing: -0.05em;
+  --text-total-compare: 500 18px/20px var(--font-sans);
+  --tracking-total-compare: 0.0025em;
+  --text-total: 700 24px/32px var(--font-sans);
+  --tracking-total: -0.0012em;
+  --text-savings: 600 12px/1 var(--font-sans);
+  --tracking-savings: -0.06px;
+  --text-button-primary: 700 17px/1 var(--font-button);
+  --text-button-secondary: 600 18px/24px var(--font-sans);
+  --text-link-quiet: italic 400 14px/1.2 var(--font-sans);
+  --tracking-link-quiet: -0.02px;
+  --text-status: 500 12px/1.3 var(--font-sans);
+  --text-dialog-title: 600 24px/1.15 var(--font-sans);
+  --text-dialog-total: 700 28px/1 var(--font-sans);
+
+  /* ---------- Spacing (px values used by the Figma layout) ---------- */
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-15: 15px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* ---------- Radius ---------- */
+  --radius-chip: 2px;
+  --radius-tag: 3px;
+  --radius-control: 4px;
+  --radius-thumb: 5px;
+  --radius-button: 7px;
+  --radius-card: 10px;
+  --radius-dialog: 16px;
+  --radius-pill: 999px;
+
+  /* ---------- Borders ---------- */
+  --border-hairline: 0.5px;
+  --border-thin: 1px;
+  --border-thick: 2px;
+
+  /* Figma draws these strokes INSIDE the box; inset shadows do the same, so they never add height. */
+  --stroke-rule-top: inset 0 var(--border-hairline) 0 var(--color-border-rule);
+  --stroke-rule-bottom: inset 0 calc(-1 * var(--border-hairline)) 0 var(--color-border-rule);
+  --stroke-divider-top: inset 0 var(--border-thin) 0 var(--color-border-divider);
+
+  /* ---------- Elevation ---------- */
+  --shadow-card-hover: 0 6px 20px -8px color-mix(in srgb, var(--shadow-color) 18%, transparent);
+  --shadow-bar: 0 -8px 24px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+  --shadow-dialog: 0 24px 64px -16px color-mix(in srgb, var(--shadow-color) 35%, transparent);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Layout ---------- */
+  --layout-builder-width: 768px;
+  --layout-review-width: 399px;
+  --layout-column-gap: 29px;
+  --layout-page-padding-top: 49px;
+  --layout-page-padding-bottom: 49px;
+  --layout-page-padding-inline: 24px;
+  --size-hit-target: 32px;
+}
+
+/* Tablet type scale — taken from Figma "Frame 1736" (the suggested tablet layout). */
+@media (600px <= width < 1000px) {
+  :root {
+    --text-step-title: 600 28px/1 var(--font-sans);
+    --text-panel-title: 600 28px/1 var(--font-sans);
+    --text-card-title: 600 18px/1.1 var(--font-sans);
+    --text-card-body: 500 14px/1.3 var(--font-sans);
+    --text-line-name: 500 18px/1.2 var(--font-sans);
+    --text-line: 500 16px/16px var(--font-sans);
+    --text-line-strong: 600 16px/16px var(--font-sans);
+    --text-financing: 500 16px/1 var(--font-sans);
+    --text-total-compare: 500 22px/20px var(--font-sans);
+    --text-total: 700 28px/32px var(--font-sans);
+    --text-savings: 600 14px/1 var(--font-sans);
+  }
+}
+
+/* Phone type scale — taken from the iPhone frame in Figma. */
+@media (width < 600px) {
+  :root {
+    --text-step-title: 600 18px/1 var(--font-sans);
+    --text-panel-body: 500 12px/1.3 var(--font-sans);
+    --text-line: 500 12px/16px var(--font-sans);
+    --text-line-strong: 600 12px/16px var(--font-sans);
+    --size-hit-target: 44px;
+  }
+}
+
+/*
+ * A few Figma colors are below WCAG AA (category labels 1.9:1, struck prices 4.05:1, savings 2.9:1).
+ * They stay as designed by default; shoppers who ask their OS for more contrast get AA-safe values.
+ */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: var(--color-text-meta);
+    --color-text-subtle: var(--color-text-meta);
+    --color-text-success: var(--color-text-success-strong);
+    --color-text-secondary: var(--ink-900);
+    --color-border-chip-selected: var(--color-text-success-strong);
+    --border-hairline: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

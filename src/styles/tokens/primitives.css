@@ -1,0 +1,36 @@
+/*
+ * Primitive tokens — raw values taken from the Figma file (names mirror its color styles).
+ * Components never use these directly; they use the semantic tokens in semantic.css.
+ * This is the ONLY place raw colors are allowed (enforced by Stylelint).
+ */
+:root {
+  /* Brand */
+  --purple-600: #4e2fd2; /* core/wyze purple */
+
+  /* Gray-C ramp */
+  --gray-c-obsidian: #0b0d10;
+  --gray-c-700: #525963;
+  --gray-c-600: #6f7882;
+  --gray-c-500: #a8b2bd;
+  --gray-c-400: #ced6de;
+  --gray-c-300: #e6ebf0;
+  --gray-c-200: #f0f4f7;
+  --gray-c-white: #fff;
+
+  /* Neutrals used by the design outside the Gray-C ramp */
+  --ink-900: #1f1f1f;
+  --ink-700: #484848;
+  --ink-600: #575757; /* utility/gray-70 */
+  --neutral-300: #ccc;
+  --neutral-150: #f1f1f2;
+
+  /* Accents */
+  --blue-50: #edf4ff;
+  --red-600: #d8392b;
+  --green-600: #0aa288;
+  --mint-400: #1df0bb;
+  --link-blue: #00e; /* classic hyperlink blue, as specified in Figma */
+
+  /* Elevation */
+  --shadow-color: #0b0d10;
+}

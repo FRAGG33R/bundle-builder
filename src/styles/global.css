@@ -1,0 +1,91 @@
+@import url('./tokens/primitives.css');
+@import url('./tokens/semantic.css');
+
+/* ---------- Modern reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+@media (width < 1000px) {
+  html {
+    scroll-padding-bottom: 96px; /* the fixed total bar must never cover a focused element */
+  }
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font: inherit;
+  text-wrap: balance;
+}
+
+/* ---------- Focus: visible for keyboard users only ---------- */
+:focus-visible {
+  outline: var(--border-thick) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Utilities ---------- */
+
+/* Hidden visually, still read by screen readers — stays hidden when focused (e.g. radio inputs). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
