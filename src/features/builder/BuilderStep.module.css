@@ -1,0 +1,178 @@
+/*
+ * Open step: tinted rounded card with a hairline under the eyebrow (Figma "Frame 538").
+ * Closed step: plain row between two hairlines (Figma "Frame 541").
+ */
+
+.step {
+  --_inline-padding: var(--space-15);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  border-radius: var(--radius-card);
+  scroll-margin-top: var(--space-16);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.step[data-open='true'] {
+  padding-top: var(--space-15);
+  background: var(--color-surface-tinted);
+}
+
+.eyebrow {
+  padding-inline: var(--_inline-padding);
+  font: var(--text-eyebrow-sm);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-eyebrow);
+}
+
+.step[data-open='true'] .eyebrow {
+  font: var(--text-eyebrow);
+}
+
+.frame {
+  box-shadow: var(--stroke-rule-top), var(--stroke-rule-bottom);
+}
+
+.step[data-open='true'] .frame {
+  box-shadow: var(--stroke-rule-top);
+}
+
+.heading {
+  display: flex;
+}
+
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-20) var(--_inline-padding);
+  text-align: start;
+  border-radius: var(--radius-card);
+}
+
+.step[data-open='true'] .trigger {
+  padding-bottom: var(--space-15);
+}
+
+.trigger:focus-visible {
+  outline-offset: -2px;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  color: var(--color-icon-step);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font: var(--text-step-title);
+  color: var(--color-text-strong);
+}
+
+.status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+  font: var(--text-count);
+  color: var(--color-text-accent);
+}
+
+.caret {
+  rotate: 180deg;
+  transition: rotate var(--duration-base) var(--ease-standard);
+}
+
+.step[data-open='true'] .caret {
+  rotate: 0deg;
+}
+
+/* Desktop and tablet show the count only on the open step (Frames 1735/1736); phones show it always. */
+@media (width >= 600px) {
+  .step:not([data-open='true']) .count {
+    display: none;
+  }
+}
+
+/* Height animates open via the grid-rows technique; closing is instant so the
+   next step's header never drifts while we scroll it into view. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.step[data-open='true'] .panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-standard);
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+  container: step-content / inline-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-15);
+  padding: 0 var(--_inline-padding) var(--space-20);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.step[data-open='true'] .content {
+  opacity: 1;
+}
+
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: var(--space-5) var(--space-24);
+  border-radius: var(--radius-button);
+  box-shadow: inset 0 0 0 var(--border-thin) var(--color-accent);
+  font: var(--text-button-secondary);
+  color: var(--color-text-accent);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.next:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Tablet (Frame 1736): larger icons, and every eyebrow at the open-step size. */
+@media (600px <= width < 1000px) {
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .eyebrow {
+    font: var(--text-eyebrow);
+  }
+}
+
+/* Phone: full-bleed, like the iPhone frame. */
+@media (width < 600px) {
+  .step {
+    border-radius: 0;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .next {
+    width: 100%;
+  }
+}

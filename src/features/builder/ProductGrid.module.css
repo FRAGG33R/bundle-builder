@@ -1,0 +1,53 @@
+.grid {
+  --_gap: var(--space-15);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_gap);
+  width: 100%;
+}
+
+.item {
+  min-width: 0;
+}
+
+@container step-content (width >= 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--_gap)) / 2);
+  }
+}
+
+/* Tablet: vertical cards in rows of 2–4; a short last row is centered. */
+@media (600px <= width < 1000px) {
+  .grid {
+    --_cols: 2;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .item,
+  .item:last-child:nth-child(odd) {
+    flex: 0 0 calc((100% - (var(--_cols) - 1) * var(--_gap)) / var(--_cols));
+    width: auto;
+  }
+
+  @container step-content (width >= 640px) {
+    .grid {
+      --_cols: 3;
+    }
+  }
+
+  @container step-content (width >= 860px) {
+    .grid {
+      --_cols: 4;
+    }
+  }
+}

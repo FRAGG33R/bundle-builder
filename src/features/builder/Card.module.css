@@ -1,0 +1,144 @@
+/* Shared shell for product and plan cards (Figma "Frame 543/544"). */
+
+.card {
+  --_card-padding: 11px;
+  --_media-width: 101px;
+  --_media-gap: 13px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--_media-gap);
+  height: 100%;
+  padding: var(--_card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+
+  /* Selected outline drawn inside the box so selecting never shifts layout. */
+  box-shadow: inset 0 0 0 var(--border-thick) transparent;
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.card[data-selected='true'] {
+  box-shadow: inset 0 0 0 var(--border-thick) var(--color-border-selected);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    box-shadow:
+      inset 0 0 0 var(--border-thick) transparent,
+      var(--shadow-card-hover);
+  }
+
+  .card[data-selected='true']:hover {
+    box-shadow:
+      inset 0 0 0 var(--border-thick) var(--color-border-selected),
+      var(--shadow-card-hover);
+  }
+}
+
+.media {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: var(--_media-width);
+  min-height: var(--_media-width);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.title {
+  font: var(--text-card-title);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font: var(--text-card-body);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+}
+
+.learnMore {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.learnMore:hover {
+  text-decoration-thickness: 2px;
+}
+
+.purchase {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-10);
+}
+
+/* Prices hug the bottom; the stepper fills the row height and centres its buttons (Figma "Frame 1422"). */
+.purchase > :last-child {
+  align-self: flex-end;
+}
+
+/* Tablet (Figma "Frame 1736"): vertical cards — image on top, purchase row pinned to the bottom. */
+@media (600px <= width < 1000px) {
+  .card {
+    --_card-padding: var(--space-15) 11px;
+    --_media-gap: 19px;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 117px;
+    min-height: 0;
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .body {
+    flex: 1;
+  }
+
+  .purchase {
+    align-items: center;
+    margin-top: auto;
+  }
+}
