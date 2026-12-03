@@ -1,0 +1,9 @@
+.name {
+  font: var(--text-plan-name);
+  letter-spacing: var(--tracking-plan-name);
+  color: var(--color-text-strong);
+}
+
+.tier {
+  color: var(--color-text-accent);
+}

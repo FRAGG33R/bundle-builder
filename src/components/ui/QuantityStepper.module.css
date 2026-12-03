@@ -1,0 +1,81 @@
+.stepper {
+  --_button-size: 20px;
+  --_button-bg: var(--color-surface-control);
+  --_button-bg-disabled: var(--color-surface);
+  --_button-border-disabled: inset 0 0 0 var(--border-thick) var(--color-border-control);
+
+  display: inline-grid;
+  grid-template-columns: var(--_button-size) auto var(--_button-size);
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Product card: 80px wide, centered cluster (Figma "Frame 1422"). */
+.stepper[data-size='card'] {
+  justify-content: center;
+  column-gap: var(--space-10);
+  width: 80px;
+  min-height: 28px;
+  font: var(--text-card-qty);
+}
+
+/* Review line: 72 × 28, buttons pinned to the edges. */
+.stepper[data-size='line'] {
+  --_button-bg: var(--color-surface);
+  --_button-bg-disabled: var(--color-surface-control-disabled);
+  --_button-border-disabled: inset 0 0 0 var(--border-thin) var(--color-border-control-disabled);
+
+  grid-template-columns: var(--_button-size) 1fr var(--_button-size);
+  width: 72px;
+  min-height: 28px;
+  font: var(--text-line-qty);
+}
+
+.value {
+  min-width: 1ch;
+  text-align: center;
+  color: var(--color-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--_button-size);
+  height: var(--_button-size);
+  border-radius: var(--radius-control);
+  background: var(--_button-bg);
+  color: var(--color-icon-control);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+/* Enlarge the hit area without changing the 20px visual. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--size-hit-target);
+  height: var(--size-hit-target);
+  translate: -50% -50%;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-border-control);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.button:disabled {
+  background: var(--_button-bg-disabled);
+  box-shadow: var(--_button-border-disabled);
+  color: var(--color-icon-control-disabled);
+}
+
+.stepper[data-size='line'] .button:disabled {
+  color: var(--color-icon-control);
+}

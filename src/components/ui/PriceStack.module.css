@@ -1,0 +1,48 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stack[data-variant='card'] {
+  gap: var(--space-3);
+  font: var(--text-card-price);
+  letter-spacing: var(--tracking-wide);
+}
+
+.stack[data-variant='card'] .compare {
+  color: var(--color-text-sale);
+}
+
+.stack[data-variant='card'] .price {
+  color: var(--color-text-price);
+}
+
+.stack[data-variant='line'] {
+  letter-spacing: var(--tracking-line);
+}
+
+.stack[data-variant='line'] .compare {
+  font: var(--text-line);
+  color: var(--color-text-muted);
+}
+
+.stack[data-variant='line'] .price {
+  font: var(--text-line-strong);
+  color: var(--color-text-accent);
+}
+
+/* Tablet (Frame 1736): compare and active price sit side by side. */
+@media (600px <= width < 1000px) {
+  .stack {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .stack[data-variant='line'] {
+    gap: var(--space-10);
+  }
+}
